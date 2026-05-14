@@ -15,7 +15,7 @@ dotenv.config();
 
 const app = express();
 const httpServer = createServer(app);
-const frontendOrigin = process.env.FRONTEND_ORIGIN || 'http://localhost:5173';
+const frontendOrigin = (process.env.FRONTEND_ORIGIN || 'http://localhost:5173').replace(/\/$/, '');
 
 // ── Socket.IO 초기화 및 인증 ────────────────────────────────
 const io = new Server(httpServer, {
