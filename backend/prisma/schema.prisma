@@ -1,0 +1,41 @@
+// PRD 섹션 6 참고: 데이터 모델
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ── 사용자 ─────────────────────────────────────────────────────
+model User {
+  id           Int          @id @default(autoincrement())
+  username     String       @unique
+  passwordHash String
+  displayName  String
+  role         Role         @default(STUDENT)
+  totalPoints  Int          @default(0)
+  createdAt    DateTime     @default(now())
+  gameRecords  GameRecord[]
+}
+
+// ── 게임 기록 ──────────────────────────────────────────────────
+model GameRecord {
+  id           Int      @id @default(autoincrement())
+  userId       Int
+  user         User     @relation(fields: [userId], references: [id])
+  opponentId   Int? // 상대방 userId
+  gameType     String // "omok"
+  result       String // "win" | "lose" | "draw"
+  pointsEarned Int
+  matchType    String // "random" | "admin_assigned"
+  playedAt     DateTime @default(now())
+}
+
+// ── 역할 열거형 ────────────────────────────────────────────────
+enum Role {
+  STUDENT
+  ADMIN
+}
